@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>台灣蹄兔科技｜NFC 名片、網頁資料整理成 Excel</title>
+<meta name="description" content="台灣蹄兔科技做 NFC 名片，也幫你把網頁上的公開資料整理成 Excel。換電話、換職稱，名片不用重印；要用的資料，不用一筆一筆複製貼上。">
+<meta name="theme-color" content="#F5F1E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F14" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://hyrax.tw/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="台灣蹄兔科技">
+<meta property="og:title" content="台灣蹄兔科技｜NFC 名片、網頁資料整理">
+<meta property="og:description" content="換電話、換職稱，名片不用重印；網頁上的資料，也不用一筆一筆複製貼上。">
+<meta property="og:url" content="https://hyrax.tw/">
+<meta property="og:image" content="https://hyrax.tw/assets/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="站在岩石上的蹄兔，下方寫著台灣蹄兔科技">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304070F'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%2336E2C8'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://hyrax.tw/#organization",
+      "name": "台灣蹄兔科技",
+      "alternateName": "Taiwan Hyrax Tech",
+      "url": "https://hyrax.tw/",
+      "logo": "https://hyrax.tw/assets/hyrax-badge.jpg",
+      "image": "https://hyrax.tw/assets/og-home.jpg",
+      "description": "做 NFC 名片，也幫你把網頁上的公開資料整理成 Excel。"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hyrax.tw/#website",
+      "name": "台灣蹄兔科技",
+      "alternateName": "hyrax.tw",
+      "url": "https://hyrax.tw/",
+      "inLanguage": "zh-Hant-TW",
+      "publisher": {"@id": "https://hyrax.tw/#organization"}
+    }
+  ]
+}
+</script>
+<style>
+/* 台灣蹄兔科技：首頁。配色、字型、按鈕沿用 /data/。
+   單一 HTML 檔，不連外部字型或 CDN，沒有追蹤碼，不送出任何資料。 */
+:root{
+  --bg:#F5F1E8; --card:#FFFFFF; --nav-bg:rgba(245,241,232,.9);
+  --ink:#0B0F14; --dim:#5A6270; --line:rgba(11,15,20,.12); --line-strong:rgba(11,15,20,.24);
+  --teal-ink:#0A6E60; --teal-tint:rgba(15,158,137,.10);
+  --sans:-apple-system,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0B0F14; --card:#121821; --nav-bg:rgba(11,15,20,.88);
+    --ink:#F2EEE6; --dim:#A3ACBA; --line:rgba(242,238,230,.12); --line-strong:rgba(242,238,230,.26);
+    --teal-ink:#5CEBD3; --teal-tint:rgba(54,226,200,.10); color-scheme:dark}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.8}
+a{color:var(--teal-ink)}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--teal-ink);outline-offset:3px;border-radius:6px}
+.keep{display:inline-block}
+
+/* 頁首 */
+.nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:780px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.logo b{display:block;font-size:16px;line-height:1.25}
+.logo small{display:block;font-size:12px;color:var(--dim);line-height:1.3}
+.tabs{display:flex;align-items:center;gap:22px;font-size:15px}
+.tabs a{color:var(--dim);text-decoration:none}
+.tabs a:hover{color:var(--ink)}
+@media (max-width:560px){.tabs{display:none}}
+
+/* 按鈕 */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:10px;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap;background:var(--ink);color:var(--bg)}
+.btn:hover{opacity:.88}
+.actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:20px}
+
+/* 開頭 */
+main{max-width:780px;margin:0 auto;padding:0 20px 24px}
+.hero{padding:48px 0 44px}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.25;font-weight:800;letter-spacing:-.01em}
+h1,h2{word-break:keep-all;overflow-wrap:break-word}
+.lead{font-size:clamp(17px,2vw,19px);color:var(--dim);margin-top:16px}
+.photo{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 0;border-radius:12px;margin-top:28px}
+
+/* 每一塊：電腦上標題在左、內容在右，手機改成上下排 */
+.row{display:grid;grid-template-columns:176px minmax(0,1fr);gap:28px;padding:34px 0 36px;border-top:1px solid var(--line)}
+h2{font-size:clamp(23px,3.4vw,25px);line-height:1.4;font-weight:800}
+p,dd{text-wrap:pretty}   /* 避免最後一行只剩一個字 */
+p+p{margin-top:14px}
+dt{font-weight:700}
+dd+dt{margin-top:18px}
+.credit{font-size:13px;color:var(--dim)}
+@media (max-width:720px){
+  .hero{padding:32px 0 34px}
+  .photo{aspect-ratio:3/2;margin-top:24px}
+  .row{grid-template-columns:minmax(0,1fr);gap:10px;padding:28px 0 30px}
+}
+
+/* 頁尾 */
+footer{border-top:1px solid var(--line);margin-top:16px;padding:28px 20px 40px;font-size:14px;color:var(--dim)}
+footer .in{max-width:740px;margin:0 auto}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:12px}
+footer a{color:var(--dim)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top"><img src="assets/hyrax-badge.jpg" alt="" width="32" height="32"><span><b>台灣蹄兔科技</b><small>Taiwan Hyrax Tech</small></span></a>
+    <nav class="tabs" aria-label="主選單">
+      <a href="cards/">NFC 名片</a>
+      <a href="data/">資料整理</a>
+      <a href="#about">關於</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <h1>做 NFC 名片，<br><span class="keep">也幫你把網頁資料</span><span class="keep">整理成 Excel</span></h1>
+  <p class="lead">換電話、換職稱，名片不用重印；網頁上的資料，也不用一筆一筆複製貼上。</p>
+  <img class="photo" src="assets/hyrax-wide-1080.jpg" srcset="assets/hyrax-wide-1080.jpg 1080w, assets/hyrax-wide-1600.jpg 1600w" sizes="(max-width: 780px) calc(100vw - 40px), 740px" width="1080" height="720" alt="站在岩石上的蹄兔，抬頭看著右邊">
+</section>
+
+<section class="row" id="cards">
+  <h2>NFC 名片</h2>
+  <div>
+    <p>一張感應卡，加一頁你的名片網頁。對方手機碰一下就打開，按一下就存進通訊錄。</p>
+    <div class="actions">
+      <a class="btn" href="cards/">看名片介紹和價格</a>
+      <a href="c/demo/">打開示範名片</a>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="data">
+  <h2>資料整理</h2>
+  <div>
+    <p>把網頁上的公開資料，整理成可以篩選、排序的 Excel。先看樣本，再決定要不要做。</p>
+    <div class="actions">
+      <a class="btn" href="data/">看服務內容和價格</a>
+      <a href="data/#sample">看交付範例</a>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="help">
+  <h2>拿到名片之後</h2>
+  <dl>
+    <dt>碰了沒反應</dt>
+    <dd>先請對方點亮手機螢幕，再把卡片靠過去：iPhone 碰機身上緣，Android 大多在背面中間。手機殼太厚，或殼上有金屬片、磁吸環，就拿掉再試一次。卡片上有印 QR code 的，用相機掃也會打開同一頁。</dd>
+    <dt>對方要不要裝 App</dt>
+    <dd>不用。iPhone XS 以後的機型，螢幕亮著碰一下就會跳出通知，點開就是名片。iPhone 7、8、X 要先從控制中心打開 NFC 讀取器，更早的機型讀不到。Android 要先在設定裡打開 NFC。</dd>
+    <dt>想改名片上的內容</dt>
+    <dd>不用換卡。卡片裡只存一個網址，內容都在網頁上，網頁改好，同一張卡碰出來就是新的。要改什麼，用你當初拿卡時聯絡我的方式告訴我。</dd>
+  </dl>
+</section>
+
+<section class="row" id="about">
+  <h2>關於</h2>
+  <div>
+    <p>台灣蹄兔科技是我一個人在新竹經營的品牌。每張名片的寫入和測試、每份資料的擷取和抽查，都是我自己做，所以每個月能接的量有限。</p>
+    <p>蹄兔（Hyrax）就是照片裡這種動物，住在非洲和中東，體型小、吃草，長得像大一號的天竺鼠，演化上卻跟大象、海牛是近親。</p>
+    <p class="credit">照片：<a href="https://commons.wikimedia.org/wiki/File:Amneville_27_08_2010_Daman_1.jpg" target="_blank" rel="noopener">Vassil／Wikimedia Commons</a>（CC0）</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <nav aria-label="頁尾">
+      <a href="cards/">NFC 名片</a><a href="data/">資料整理</a><a href="terms/">交易須知</a><a href="privacy/">隱私權與個資告知</a>
+    </nav>
+    <p>© 2026 台灣蹄兔科技 Taiwan Hyrax Tech</p>
+  </div>
+</footer>
+
+</body>
+</html>
